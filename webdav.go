@@ -41,6 +41,14 @@ func newDAVClient(rawURL, username, password string, allowHTTP bool, timeout tim
 	if err != nil {
 		return nil, err
 	}
+	// Jianguoyun's /dav/ root rejects direct file PUTs (HTTP 403); map the bare
+	// root automatically to the standard /dav/SyncClipboard/ subdirectory.
+	if strings.EqualFold(u.Hostname(), "dav.jianguoyun.com") {
+		trimmed := strings.TrimRight(u.Path, "/")
+		if trimmed == "" || trimmed == "/dav" {
+			u.Path = "/dav/SyncClipboard/"
+		}
+	}
 	if !strings.HasSuffix(u.Path, "/") {
 		u.Path += "/"
 	}
@@ -177,10 +185,10 @@ func (c *davClient) put(ctx context.Context, rel, contentType string, data []byt
 	}
 }
 
-// ensureDir sends MKCOL for a subdirectory, ignoring 405 Method Not Allowed
-// (which standard WebDAV servers return when the collection already exists).
+// ensureDir sends MKCOL for a subdirectory (or the base directory when rel is
+// empty), ignoring 405 Method Not Allowed when the collection already exists.
 func (c *davClient) ensureDir(ctx context.Context, rel string) error {
-	if !strings.HasSuffix(rel, "/") {
+	if rel != "" && !strings.HasSuffix(rel, "/") {
 		rel += "/"
 	}
 	req, err := c.newRequest(ctx, "MKCOL", rel, http.NoBody)
@@ -196,6 +204,8 @@ func (c *davClient) ensureDir(ctx context.Context, rel string) error {
 	switch resp.StatusCode {
 	case http.StatusCreated, http.StatusOK, http.StatusNoContent, http.StatusMethodNotAllowed:
 		return nil
+	case http.StatusNotFound, http.StatusConflict:
+		return errDirMissing
 	case http.StatusTooManyRequests, http.StatusServiceUnavailable:
 		return &rateLimitError{retryAfter: parseRetryAfter(resp.Header.Get("Retry-After"))}
 	default:

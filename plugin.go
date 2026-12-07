@@ -239,7 +239,7 @@ func (p *Plugin) publish(ctx context.Context, client *davClient, mimeType string
 	p.lastViewHash = viewHash
 	p.stateMu.Unlock()
 
-	etag, err := client.put(ctx, docPath, "application/json", raw)
+	etag, err := putDocWithLazyDir(ctx, client, raw)
 	if err != nil {
 		return err
 	}
@@ -251,8 +251,22 @@ func (p *Plugin) publish(ctx context.Context, client *davClient, mimeType string
 	return nil
 }
 
+// putDocWithLazyDir uploads SyncClipboard.json directly, creating the base
+// WebDAV directory via MKCOL only if the server reports it is missing.
+func putDocWithLazyDir(ctx context.Context, client *davClient, raw []byte) (string, error) {
+	etag, err := client.put(ctx, docPath, "application/json", raw)
+	if !errors.Is(err, errDirMissing) {
+		return etag, err
+	}
+	if err := client.ensureDir(ctx, ""); err != nil {
+		return "", err
+	}
+	return client.put(ctx, docPath, "application/json", raw)
+}
+
 // putFileWithLazyDir uploads directly to file/<name> to avoid an extra MKCOL
-// RTT on every image, falling back to MKCOL + retry only when file/ is missing.
+// RTT on every image, falling back to MKCOL (base dir and/or file/) + retry
+// only when a parent collection is missing.
 func putFileWithLazyDir(ctx context.Context, client *davClient, name, contentType string, data []byte) error {
 	target := fileDirPath + "/" + name
 	_, err := client.put(ctx, target, contentType, data)
@@ -260,7 +274,15 @@ func putFileWithLazyDir(ctx context.Context, client *davClient, name, contentTyp
 		return err
 	}
 	if err := client.ensureDir(ctx, fileDirPath); err != nil {
-		return err
+		if !errors.Is(err, errDirMissing) {
+			return err
+		}
+		if err := client.ensureDir(ctx, ""); err != nil {
+			return err
+		}
+		if err := client.ensureDir(ctx, fileDirPath); err != nil {
+			return err
+		}
 	}
 	_, err = client.put(ctx, target, contentType, data)
 	return err

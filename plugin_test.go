@@ -425,3 +425,63 @@ func TestAdaptivePollingAndRateLimitBackoff(t *testing.T) {
 		t.Fatalf("rate-limited delay = %v, want ~12s", got)
 	}
 }
+
+func TestJianguoyunRootNormalization(t *testing.T) {
+	c1, err := newDAVClient("https://dav.jianguoyun.com/dav/", "u", "p", false, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := c1.baseURL.Path; got != "/dav/SyncClipboard/" {
+		t.Fatalf("bare jianguoyun path = %q, want /dav/SyncClipboard/", got)
+	}
+	c2, err := newDAVClient("https://dav.jianguoyun.com/dav/custom", "u", "p", false, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := c2.baseURL.Path; got != "/dav/custom/" {
+		t.Fatalf("custom jianguoyun path = %q, want /dav/custom/", got)
+	}
+}
+
+func TestPutDocCreatesMissingBaseDir(t *testing.T) {
+	var (
+		mu       sync.Mutex
+		baseMade bool
+		files    = map[string][]byte{}
+	)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		switch r.Method {
+		case "MKCOL":
+			if r.URL.Path == "/dav/SyncClipboard/" {
+				baseMade = true
+				w.WriteHeader(http.StatusCreated)
+				return
+			}
+			w.WriteHeader(http.StatusConflict)
+		case http.MethodPut:
+			if !baseMade {
+				w.WriteHeader(http.StatusConflict)
+				return
+			}
+			b, _ := io.ReadAll(r.Body)
+			files[r.URL.Path] = b
+			w.WriteHeader(http.StatusNoContent)
+		}
+	}))
+	defer srv.Close()
+
+	client, err := newDAVClient(srv.URL+"/dav/SyncClipboard", "", "", true, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := putDocWithLazyDir(context.Background(), client, []byte(`{"type":"Text","text":"ok","hasData":false}`)); err != nil {
+		t.Fatalf("putDocWithLazyDir: %v", err)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if !baseMade || len(files["/dav/SyncClipboard/SyncClipboard.json"]) == 0 {
+		t.Fatalf("expected base dir created and document uploaded: baseMade=%v files=%v", baseMade, files)
+	}
+}
