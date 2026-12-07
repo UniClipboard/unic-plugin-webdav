@@ -11,7 +11,7 @@ transport_kind = "object_store"
 external_channels = true
 image_files_as_images = true
 settings_schema = "settings.schema.json"
-settings_sha256 = "5012b02b6b29b10955979a097c513a965a36c2d22a1b95978d32bbce0a85ec25"
+settings_sha256 = "e8eb3519f886a0135df3873fdebef1209a4e71359e40284f46bd48694600a342"
 name = "WebDAV Sync"
 summary = "Sync text and images through a SyncClipboard-compatible WebDAV directory."
 

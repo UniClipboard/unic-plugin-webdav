@@ -10,7 +10,14 @@
       "default": false,
       "x-unic-ui": {
         "order": 4,
-        "group": "Connection"
+        "group": "Connection",
+        "i18n": {
+          "zh-CN": {
+            "title": "允许非加密 HTTP",
+            "description": "允许连接非本机回环的明文 http:// 地址。",
+            "group": "连接设置"
+          }
+        }
       }
     },
     "channel_name": {
@@ -22,7 +29,14 @@
       "maxLength": 64,
       "x-unic-ui": {
         "order": 5,
-        "group": "Sync"
+        "group": "Sync",
+        "i18n": {
+          "zh-CN": {
+            "title": "渠道名称",
+            "description": "通过 unic device channel-add 注册的本地外部渠道名称。",
+            "group": "同步设置"
+          }
+        }
       }
     },
     "endpoint": {
@@ -33,7 +47,14 @@
       "maxLength": 2048,
       "x-unic-ui": {
         "order": 1,
-        "group": "Connection"
+        "group": "Connection",
+        "i18n": {
+          "zh-CN": {
+            "title": "WebDAV 地址",
+            "description": "WebDAV 同步目录 URL（例如 https://dav.jianguoyun.com/dav/clipboard）。",
+            "group": "连接设置"
+          }
+        }
       }
     },
     "password": {
@@ -45,7 +66,14 @@
       "x-unic-ui": {
         "widget": "password",
         "order": 3,
-        "group": "Connection"
+        "group": "Connection",
+        "i18n": {
+          "zh-CN": {
+            "title": "密码 / 应用密码",
+            "description": "可选的 HTTP Basic 认证密码（坚果云请填写应用密码）。",
+            "group": "连接设置"
+          }
+        }
       }
     },
     "poll_interval_sec": {
@@ -57,7 +85,14 @@
       "maximum": 300,
       "x-unic-ui": {
         "order": 6,
-        "group": "Sync"
+        "group": "Sync",
+        "i18n": {
+          "zh-CN": {
+            "title": "空闲轮询间隔（秒）",
+            "description": "空闲时的轮询周期；活跃窗口内会自动切换为 500ms 高频轮询。",
+            "group": "同步设置"
+          }
+        }
       }
     },
     "request_timeout_sec": {
@@ -69,7 +104,14 @@
       "maximum": 120,
       "x-unic-ui": {
         "order": 7,
-        "group": "Sync"
+        "group": "Sync",
+        "i18n": {
+          "zh-CN": {
+            "title": "请求超时（秒）",
+            "description": "单次 WebDAV HTTP 请求的超时时间。",
+            "group": "同步设置"
+          }
+        }
       }
     },
     "username": {
@@ -79,7 +121,14 @@
       "maxLength": 256,
       "x-unic-ui": {
         "order": 2,
-        "group": "Connection"
+        "group": "Connection",
+        "i18n": {
+          "zh-CN": {
+            "title": "用户名",
+            "description": "可选的 HTTP Basic 认证用户名（如坚果云账号邮箱）。",
+            "group": "连接设置"
+          }
+        }
       }
     }
   },
