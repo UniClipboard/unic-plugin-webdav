@@ -23,7 +23,7 @@ const (
 	// ID is the immutable plugin implementation identifier.
 	ID = "unic.webdav"
 	// Version is the semantic version matching spec.toml.
-	Version = "0.1.3"
+	Version = "0.1.4"
 
 	defaultChannelName = "webdav"
 	activePollInterval = 500 * time.Millisecond

@@ -1,6 +1,6 @@
 manifest_version = 1
 id = "unic.webdav"
-version = "0.1.3"
+version = "0.1.4"
 icon = "icons/webdav.png"
 api_version = 1
 kind = "go"
@@ -23,47 +23,47 @@ summary = "通过兼容 SyncClipboard 的 WebDAV 目录双向同步文本与图�
 [[artifacts]]
 goos = "darwin"
 goarch = "amd64"
-release = "v0.1.3"
+release = "v0.1.4"
 asset = "unic-plugin-webdav_darwin_amd64.tar.gz"
 executable = "unic-plugin-webdav"
-sha256 = "049872d79db591ea14f2636ef18b5e438596b1feca7257e91c68f3a64bd43be2"
+sha256 = "61ba8adc128587feba238e813f9a0a049183eb0bebaf2ee41258d9b7576275eb"
 
 [[artifacts]]
 goos = "darwin"
 goarch = "arm64"
-release = "v0.1.3"
+release = "v0.1.4"
 asset = "unic-plugin-webdav_darwin_arm64.tar.gz"
 executable = "unic-plugin-webdav"
-sha256 = "b8cf1e51b7e57fda288d7989a93060c85c9359516ddd4ebb84e274a84a8eb0a3"
+sha256 = "5304ffb4fe029cbc66f8513ea084640548dc2ca81d910f53ff8add49a35e0781"
 
 [[artifacts]]
 goos = "linux"
 goarch = "amd64"
-release = "v0.1.3"
+release = "v0.1.4"
 asset = "unic-plugin-webdav_linux_amd64.tar.gz"
 executable = "unic-plugin-webdav"
-sha256 = "b21a22d6e47e092b931d483dfaf9f8424d80423d8fe724053016499629096ff2"
+sha256 = "0a28d88275d88bf40d7e9c1806b056b75e8c5b6d258d55684a2c7a81bf683f5d"
 
 [[artifacts]]
 goos = "linux"
 goarch = "arm64"
-release = "v0.1.3"
+release = "v0.1.4"
 asset = "unic-plugin-webdav_linux_arm64.tar.gz"
 executable = "unic-plugin-webdav"
-sha256 = "ce7b2ac9dde094f6eebac53c0c90d6a3dcf030adb48e68c7d26fd97b1e26f9d1"
+sha256 = "d0e1c7846b23c5da6173edc773d510552c9a8879f59e4b3dc7796460bc924373"
 
 [[artifacts]]
 goos = "windows"
 goarch = "amd64"
-release = "v0.1.3"
+release = "v0.1.4"
 asset = "unic-plugin-webdav_windows_amd64.tar.gz"
 executable = "unic-plugin-webdav.exe"
-sha256 = "22b320b776427cd667ccc5c8c72ca3dd3915372f765009e82041f1b01c06465f"
+sha256 = "ee51406f74a16979e8f82392d79a0e0fa5fbcb2a325f2d83409ed33e66c0e36a"
 
 [[artifacts]]
 goos = "windows"
 goarch = "arm64"
-release = "v0.1.3"
+release = "v0.1.4"
 asset = "unic-plugin-webdav_windows_arm64.tar.gz"
 executable = "unic-plugin-webdav.exe"
-sha256 = "73af6e9fecdcbc00f3957a8ce5ef5b6afefb7ec5c6e19cf122625587188dd2af"
+sha256 = "5446cfaa20e4e841d0c4ab6aa99062a8bc66a0853a9648f12770fd3bd1d460ad"
