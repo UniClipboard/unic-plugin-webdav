@@ -18,3 +18,51 @@ summary = "Sync text and images through a SyncClipboard-compatible WebDAV direct
 [i18n.zh-CN]
 name = "WebDAV 同步"
 summary = "通过兼容 SyncClipboard 的 WebDAV 目录双向同步文本与图片。"
+
+[[artifacts]]
+goos = "darwin"
+goarch = "amd64"
+release = "v0.1.0"
+asset = "unic-plugin-webdav_darwin_amd64.tar.gz"
+executable = "unic-plugin-webdav"
+sha256 = "0480e7006db08060d13ee57701a24f96fb25f92cd46b773ac1c9b8be3da6004d"
+
+[[artifacts]]
+goos = "darwin"
+goarch = "arm64"
+release = "v0.1.0"
+asset = "unic-plugin-webdav_darwin_arm64.tar.gz"
+executable = "unic-plugin-webdav"
+sha256 = "65a0863fd273a87b9cc7082e6c5e6d1c002ae4ce6f8c18d7e866fd92d3e16981"
+
+[[artifacts]]
+goos = "linux"
+goarch = "amd64"
+release = "v0.1.0"
+asset = "unic-plugin-webdav_linux_amd64.tar.gz"
+executable = "unic-plugin-webdav"
+sha256 = "97fbfdc5089e781bc07e74888c8c39db9106d18394a0db986cd83271ca117001"
+
+[[artifacts]]
+goos = "linux"
+goarch = "arm64"
+release = "v0.1.0"
+asset = "unic-plugin-webdav_linux_arm64.tar.gz"
+executable = "unic-plugin-webdav"
+sha256 = "82cd3977f5ad557e72d241f18a598f70ffcaa366d238fa2e4817926a7b1b5a66"
+
+[[artifacts]]
+goos = "windows"
+goarch = "amd64"
+release = "v0.1.0"
+asset = "unic-plugin-webdav_windows_amd64.tar.gz"
+executable = "unic-plugin-webdav.exe"
+sha256 = "482af105281f2c93c4c0a130375389e05e8116bf7f8b46c015d435358f22e4c5"
+
+[[artifacts]]
+goos = "windows"
+goarch = "arm64"
+release = "v0.1.0"
+asset = "unic-plugin-webdav_windows_arm64.tar.gz"
+executable = "unic-plugin-webdav.exe"
+sha256 = "c6e10ada70a740d01ec2655371a6a9429fae9d3411df86ab4f4b648cca08b121"
