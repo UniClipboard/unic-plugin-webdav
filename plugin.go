@@ -24,7 +24,7 @@ const (
 	// ID is the immutable plugin implementation identifier.
 	ID = "unic.webdav"
 	// Version is the semantic version matching spec.toml.
-	Version = "0.1.0"
+	Version = "0.1.1"
 
 	activePollInterval = 500 * time.Millisecond
 	activePollWindow   = 30 * time.Second
