@@ -167,11 +167,10 @@ func TestSubprocessWebDAVBidirectionalSync(t *testing.T) {
 	exe, exeSHA := helperExecutable(t)
 	dav, srv := newDAVServer(t)
 
-	eng, ch := startWebDAVNode(ctx, t, exe, exeSHA, "my-dav", plugin.Config{
+	eng, ch := startWebDAVNode(ctx, t, exe, exeSHA, "webdav", plugin.Config{
 		"endpoint":          srv.URL + "/clip",
 		"username":          "syncuser",
 		"password":          "syncpass",
-		"channel_name":      "my-dav",
 		"poll_interval_sec": 1,
 	})
 
@@ -295,12 +294,11 @@ func TestLiveWebDAVSubprocessE2E(t *testing.T) {
 		"endpoint":            endpoint,
 		"username":            user,
 		"password":            pass,
-		"channel_name":        "live-dav",
 		"poll_interval_sec":   2,
 		"request_timeout_sec": 20,
 	}
-	nodeA, chA := startWebDAVNode(ctx, t, exe, exeSHA, "live-dav", liveCfg)
-	nodeB, chB := startWebDAVNode(ctx, t, exe, exeSHA, "live-dav", liveCfg)
+	nodeA, chA := startWebDAVNode(ctx, t, exe, exeSHA, "webdav", liveCfg)
+	nodeB, chB := startWebDAVNode(ctx, t, exe, exeSHA, "webdav", liveCfg)
 
 	// 1. Node A -> real WebDAV -> Node B (text).
 	t0 := time.Now()

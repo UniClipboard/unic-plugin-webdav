@@ -9,9 +9,10 @@ package = "./cmd/unic-plugin-webdav"
 capabilities = ["sync_backend"]
 transport_kind = "object_store"
 external_channels = true
+default_channel = "webdav"
 image_files_as_images = true
 settings_schema = "settings.schema.json"
-settings_sha256 = "e8eb3519f886a0135df3873fdebef1209a4e71359e40284f46bd48694600a342"
+settings_sha256 = "9bb4c303136316d1a0cc719c3d5c8ed4526126539b0e627e0ab7abde873bbe99"
 name = "WebDAV Sync"
 summary = "Sync text and images through a SyncClipboard-compatible WebDAV directory."
 

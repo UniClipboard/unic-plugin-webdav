@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"errors"
 	"slices"
-	"strings"
 	"sync"
 	"time"
 	"unicode/utf8"
@@ -24,8 +23,9 @@ const (
 	// ID is the immutable plugin implementation identifier.
 	ID = "unic.webdav"
 	// Version is the semantic version matching spec.toml.
-	Version = "0.1.2"
+	Version = "0.1.3"
 
+	defaultChannelName = "webdav"
 	activePollInterval = 500 * time.Millisecond
 	activePollWindow   = 30 * time.Second
 	maxRateBackoff     = 60 * time.Second
@@ -95,10 +95,6 @@ func (p *Plugin) Init(_ context.Context, host plugin.Host, cfg plugin.Config) er
 	}
 	var next Config
 	if err := json.Unmarshal(normalized, &next); err != nil {
-		return plugin.ErrInvalidConfig
-	}
-	next.ChannelName = strings.TrimSpace(next.ChannelName)
-	if next.ChannelName == "" {
 		return plugin.ErrInvalidConfig
 	}
 	timeout := time.Duration(next.RequestTimeoutSec) * time.Second
@@ -382,13 +378,12 @@ func (p *Plugin) pollOnce(ctx context.Context) {
 	p.mu.Lock()
 	client := p.client
 	receiver := p.receiver
-	channelName := p.cfg.ChannelName
 	p.mu.Unlock()
 	if client == nil || receiver == nil {
 		return
 	}
 
-	channelID, ok := resolveAuthorizedChannel(ctx, receiver, channelName)
+	channelID, ok := resolveAuthorizedChannel(ctx, receiver, defaultChannelName)
 	if !ok {
 		return
 	}

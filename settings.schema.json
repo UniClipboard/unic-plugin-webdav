@@ -20,25 +20,6 @@
         }
       }
     },
-    "channel_name": {
-      "type": "string",
-      "title": "Channel name",
-      "description": "Local external channel name registered via 'unic device channel-add'.",
-      "default": "webdav",
-      "minLength": 1,
-      "maxLength": 64,
-      "x-unic-ui": {
-        "order": 5,
-        "group": "Sync",
-        "i18n": {
-          "zh-CN": {
-            "title": "渠道名称",
-            "description": "通过 unic device channel-add 注册的本地外部渠道名称。",
-            "group": "同步设置"
-          }
-        }
-      }
-    },
     "endpoint": {
       "type": "string",
       "title": "WebDAV URL",
@@ -51,7 +32,7 @@
         "i18n": {
           "zh-CN": {
             "title": "WebDAV 地址",
-            "description": "WebDAV 同步目录 URL（例如 https://dav.jianguoyun.com/dav/clipboard）。",
+            "description": "WebDAV 同步目录 URL（坚果云可直接填 https://dav.jianguoyun.com/dav/）。",
             "group": "连接设置"
           }
         }
@@ -84,7 +65,7 @@
       "minimum": 1,
       "maximum": 300,
       "x-unic-ui": {
-        "order": 6,
+        "order": 5,
         "group": "Sync",
         "i18n": {
           "zh-CN": {
@@ -103,7 +84,7 @@
       "minimum": 1,
       "maximum": 120,
       "x-unic-ui": {
-        "order": 7,
+        "order": 6,
         "group": "Sync",
         "i18n": {
           "zh-CN": {
@@ -135,7 +116,6 @@
   "required": [
     "endpoint",
     "allow_insecure_http",
-    "channel_name",
     "poll_interval_sec",
     "request_timeout_sec"
   ],
