@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-unic-settings-version": 1,
+  "type": "object",
+  "properties": {
+    "allow_insecure_http": {
+      "type": "boolean",
+      "title": "Allow HTTP (non-TLS)",
+      "description": "Allow plaintext http:// endpoints outside loopback.",
+      "default": false,
+      "x-unic-ui": {
+        "order": 4,
+        "group": "Connection"
+      }
+    },
+    "channel_name": {
+      "type": "string",
+      "title": "Channel name",
+      "description": "Local external channel name registered via 'unic device channel-add'.",
+      "default": "webdav",
+      "minLength": 1,
+      "maxLength": 64,
+      "x-unic-ui": {
+        "order": 5,
+        "group": "Sync"
+      }
+    },
+    "endpoint": {
+      "type": "string",
+      "title": "WebDAV URL",
+      "description": "Base URL of the WebDAV directory (for example https://dav.jianguoyun.com/dav/clipboard).",
+      "minLength": 1,
+      "maxLength": 2048,
+      "x-unic-ui": {
+        "order": 1,
+        "group": "Connection"
+      }
+    },
+    "password": {
+      "type": "string",
+      "title": "Password",
+      "description": "Optional HTTP Basic Auth password.",
+      "maxLength": 512,
+      "writeOnly": true,
+      "x-unic-ui": {
+        "widget": "password",
+        "order": 3,
+        "group": "Connection"
+      }
+    },
+    "poll_interval_sec": {
+      "type": "integer",
+      "title": "Poll interval (seconds)",
+      "description": "Idle poll interval in seconds; active windows automatically poll at 500ms.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 300,
+      "x-unic-ui": {
+        "order": 6,
+        "group": "Sync"
+      }
+    },
+    "request_timeout_sec": {
+      "type": "integer",
+      "title": "Request timeout (seconds)",
+      "description": "Per-request HTTP timeout.",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 120,
+      "x-unic-ui": {
+        "order": 7,
+        "group": "Sync"
+      }
+    },
+    "username": {
+      "type": "string",
+      "title": "Username",
+      "description": "Optional HTTP Basic Auth username.",
+      "maxLength": 256,
+      "x-unic-ui": {
+        "order": 2,
+        "group": "Connection"
+      }
+    }
+  },
+  "required": [
+    "endpoint",
+    "allow_insecure_http",
+    "channel_name",
+    "poll_interval_sec",
+    "request_timeout_sec"
+  ],
+  "additionalProperties": false
+}

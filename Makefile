@@ -1,6 +1,6 @@
 .PHONY: schema test e2e verify build package clean
 
-BINARY ?= unic-plugin-starter
+BINARY ?= unic-plugin-webdav
 PKG ?= ./cmd/$(BINARY)
 
 schema:

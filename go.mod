@@ -1,4 +1,4 @@
-module github.com/UniClipboard/unic-plugin-template/go
+module github.com/UniClipboard/unic-plugin-webdav
 
 go 1.27.3
 
