@@ -1,6 +1,6 @@
 manifest_version = 1
 id = "unic.webdav"
-version = "0.1.2"
+version = "0.1.3"
 icon = "globe"
 api_version = 1
 kind = "go"
@@ -23,47 +23,47 @@ summary = "通过兼容 SyncClipboard 的 WebDAV 目录双向同步文本与图�
 [[artifacts]]
 goos = "darwin"
 goarch = "amd64"
-release = "v0.1.2"
+release = "v0.1.3"
 asset = "unic-plugin-webdav_darwin_amd64.tar.gz"
 executable = "unic-plugin-webdav"
-sha256 = "2d104ef790828d1db02ea3d5811e9304565062b1631def950a8a9509b12dc32a"
+sha256 = "049872d79db591ea14f2636ef18b5e438596b1feca7257e91c68f3a64bd43be2"
 
 [[artifacts]]
 goos = "darwin"
 goarch = "arm64"
-release = "v0.1.2"
+release = "v0.1.3"
 asset = "unic-plugin-webdav_darwin_arm64.tar.gz"
 executable = "unic-plugin-webdav"
-sha256 = "b7e3886d6daa351e214c4b4e789c29ff85b43524db1c79f3b7782f9f7c25cd8a"
+sha256 = "b8cf1e51b7e57fda288d7989a93060c85c9359516ddd4ebb84e274a84a8eb0a3"
 
 [[artifacts]]
 goos = "linux"
 goarch = "amd64"
-release = "v0.1.2"
+release = "v0.1.3"
 asset = "unic-plugin-webdav_linux_amd64.tar.gz"
 executable = "unic-plugin-webdav"
-sha256 = "5084d5538c666a84af2d3d58964760ca472fa2b1b71fc42770379e7b85dac7e2"
+sha256 = "b21a22d6e47e092b931d483dfaf9f8424d80423d8fe724053016499629096ff2"
 
 [[artifacts]]
 goos = "linux"
 goarch = "arm64"
-release = "v0.1.2"
+release = "v0.1.3"
 asset = "unic-plugin-webdav_linux_arm64.tar.gz"
 executable = "unic-plugin-webdav"
-sha256 = "ec362baeec37ca15b18b52223ebc599a6024b50c7e9d99fceba3035854550c1a"
+sha256 = "ce7b2ac9dde094f6eebac53c0c90d6a3dcf030adb48e68c7d26fd97b1e26f9d1"
 
 [[artifacts]]
 goos = "windows"
 goarch = "amd64"
-release = "v0.1.2"
+release = "v0.1.3"
 asset = "unic-plugin-webdav_windows_amd64.tar.gz"
 executable = "unic-plugin-webdav.exe"
-sha256 = "802db6802ec540720741a73a905bbd1059d17e3fdc8cc337b446c842335de814"
+sha256 = "22b320b776427cd667ccc5c8c72ca3dd3915372f765009e82041f1b01c06465f"
 
 [[artifacts]]
 goos = "windows"
 goarch = "arm64"
-release = "v0.1.2"
+release = "v0.1.3"
 asset = "unic-plugin-webdav_windows_arm64.tar.gz"
 executable = "unic-plugin-webdav.exe"
-sha256 = "45454f5e104f77c5f6793724baa3ffb01b7ad326270b556da171afd6c60a4cc1"
+sha256 = "73af6e9fecdcbc00f3957a8ce5ef5b6afefb7ec5c6e19cf122625587188dd2af"
